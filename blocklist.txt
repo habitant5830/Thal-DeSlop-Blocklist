@@ -2,10 +2,10 @@
 ! Title: Tux-Terminal-DeSlop-Blocklist
 ! Description: Curated AI domain blocklist merged from remote sources and manual denylist.
 ! Expires: 6 hours
-! Last modified: 30 Nov 2026 18:30 UTC
-! Version: 2026.1130.1830.34
+! Last modified: 01 Dec 2026 00:30 UTC
+! Version: 2026.1201.0030.30
 ! Syntax: AdBlock
-! Number of entries: 1259
+! Number of entries: 1262
 !
 ! === manual_denylist.txt ===
 ||*.ai-gateway.gitlab.com^
@@ -315,6 +315,7 @@
 ||playbun.com^
 ||playgirls.cam^
 ||poe.com^
+||policychat.thehub.ca^
 ||pollo.ai^
 ||pornhaven.ai^
 ||pornify.cc^
@@ -337,6 +338,7 @@
 ||sexy.ai^
 ||shutterstock.com^
 ||simplified.com^
+||smartsolve.ai^
 ||soulgen.ai^
 ||soulkyn.com^
 ||soulmate.io^
@@ -1166,6 +1168,7 @@
 ||theaipromptshop.com^
 ||thedream.ai^
 ||theinsaneapp.com^
+||thepetpainting.com^
 ||theresanaiforthat.com^
 ||thesamur.ai^
 ||thetawise.ai^
