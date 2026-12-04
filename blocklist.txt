@@ -2,8 +2,8 @@
 ! Title: Tux-Terminal-DeSlop-Blocklist
 ! Description: Curated AI domain blocklist merged from remote sources and manual denylist.
 ! Expires: 6 hours
-! Last modified: 04 Dec 2026 00:30 UTC
-! Version: 2026.1204.0030.39
+! Last modified: 04 Dec 2026 01:37 UTC
+! Version: 2026.1204.0137.29
 ! Syntax: AdBlock
 ! Number of entries: 1263
 !
