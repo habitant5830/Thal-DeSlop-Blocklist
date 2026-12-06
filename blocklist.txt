@@ -2,10 +2,10 @@
 ! Title: Tux-Terminal-DeSlop-Blocklist
 ! Description: Curated AI domain blocklist merged from remote sources and manual denylist.
 ! Expires: 6 hours
-! Last modified: 05 Dec 2026 18:30 UTC
-! Version: 2026.1205.1830.29
+! Last modified: 06 Dec 2026 00:30 UTC
+! Version: 2026.1206.0030.29
 ! Syntax: AdBlock
-! Number of entries: 1264
+! Number of entries: 1266
 !
 ! === manual_denylist.txt ===
 ||*.ai-gateway.gitlab.com^
@@ -190,6 +190,7 @@
 ||camsoda.ai^
 ||candy.ai^
 ||charmiai.com^
+||chat.deepseek.com^
 ||chat.romanticai.com^
 ||chat.z.ai^
 ||cherrypop.ai^
@@ -280,6 +281,7 @@
 ||leonardo.ai^
 ||liveavatarai.com^
 ||livedreams.ai^
+||logoai.ai^
 ||lovescape.com^
 ||lumo.proton.me^
 ||lustcrush.ai^
