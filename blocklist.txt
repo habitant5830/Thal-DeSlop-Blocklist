@@ -2,10 +2,10 @@
 ! Title: Tux-Terminal-DeSlop-Blocklist
 ! Description: Curated AI domain blocklist merged from remote sources and manual denylist.
 ! Expires: 6 hours
-! Last modified: 08 Dec 2026 18:30 UTC
-! Version: 2026.1208.1830.33
+! Last modified: 09 Dec 2026 00:30 UTC
+! Version: 2026.1209.0030.32
 ! Syntax: AdBlock
-! Number of entries: 1267
+! Number of entries: 1268
 !
 ! === manual_denylist.txt ===
 ||*.ai-gateway.gitlab.com^
@@ -489,6 +489,7 @@
 ||artsi.ai^
 ||artsmart.ai^
 ||artspace.ai^
+||artspark.io^
 ||artvy.ai^
 ||artzone.ai^
 ||askbotta.com^
