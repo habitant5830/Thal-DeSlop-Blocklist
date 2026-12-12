@@ -5,25 +5,16 @@ from list_sources import (
     deduplicate_rules,
     sort_rules,
     generate_header_lines,
-    load_dead_strikes,
-    load_known_dead,
     fetch_source_lines,
     load_allowed_hosts,
-    is_dead_domain,
-    should_skip_domain,
-    save_newly_confirmed,
-    save_dead_strikes,
     write_blocklist,
     main,
     is_allowed_host,
 )
-import json
 import os
 import tempfile
 from unittest.mock import patch, MagicMock
 from urllib.error import URLError
-import socket
-from unittest.mock import patch
 
 class TestExtractHost(unittest.TestCase):
 
@@ -101,100 +92,6 @@ class TestExtractHost(unittest.TestCase):
         self.assertIn("! Number of entries: 100", result)
         self.assertIn("! Last modified: 03 Dec 2026 05:30 UTC", result)
         self.assertIn("! Version: 2026.1203.0530.00", result)
-
-    def test_load_dead_strikes(self):
-        test_data = {
-            "example.com": 3,
-            "another.com": 5,
-            "invalid.com": -1,
-            "wrong.com": "five",
-            "bool.com": True
-        }
-
-        expected = {
-            "example.com": 3,
-            "another.com": 5
-        }
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            debug_dir = os.path.join(temp_dir, "debug")
-            os.mkdir(debug_dir)
-
-            file_path = os.path.join(debug_dir, "dead_strikes.json")
-
-            with open(file_path, "w", encoding="utf-8") as file:
-                json.dump(test_data, file)
-
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                self.assertEqual(load_dead_strikes(), expected)
-            finally:
-                os.chdir(original_dir)
-
-    def test_load_dead_strikes_invalid_json(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            debug_dir = os.path.join(temp_dir, "debug")
-            os.mkdir(debug_dir)
-
-            file_path = os.path.join(debug_dir, "dead_strikes.json")
-
-            with open(file_path, "w", encoding="utf-8") as file:
-                file.write("{invalid json")
-
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                self.assertEqual(load_dead_strikes(), {})
-            finally:
-                os.chdir(original_dir)
-
-    def test_load_dead_strikes_missing_file(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                self.assertEqual(load_dead_strikes(), {})
-            finally:
-                os.chdir(original_dir)
-
-    def test_load_known_dead(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            debug_dir = os.path.join(temp_dir, "debug")
-            os.mkdir(debug_dir)
-
-            file_path = os.path.join(debug_dir, "dead_domains.txt")
-
-            with open(file_path, "w", encoding="utf-8") as file:
-                file.write(
-                    "example.com\n"
-                    "\n"
-                    "another.com\n"
-                    "example.com\n"
-                )
-
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-
-                expected = {"example.com", "another.com"}
-                self.assertEqual(load_known_dead(), expected)
-            finally:
-                os.chdir(original_dir)
-
-    def test_load_known_dead_missing_file(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                self.assertEqual(load_known_dead(), set())
-            finally:
-                os.chdir(original_dir)
 
     def test_fetch_source_lines_local_file(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -354,205 +251,6 @@ class TestExtractHost(unittest.TestCase):
             finally:
                 os.chdir(original_dir)
 
-    def test_is_dead_domain_resolves(self):
-        with patch("list_sources.socket.getaddrinfo") as mock_dns:
-            result = is_dead_domain("example.com")
-
-        self.assertFalse(result)
-        mock_dns.assert_called_once_with("example.com", None)
-
-
-    def test_is_dead_domain_fails_all_retries(self):
-        with patch(
-            "list_sources.socket.getaddrinfo",
-            side_effect=socket.gaierror,
-        ) as mock_dns, patch("list_sources.time.sleep") as mock_sleep:
-
-            result = is_dead_domain("invalid.example", retries=3)
-
-        self.assertTrue(result)
-        self.assertEqual(mock_dns.call_count, 3)
-        self.assertEqual(mock_sleep.call_count, 2)
-
-
-    def test_is_dead_domain_succeeds_on_retry(self):
-        with patch(
-            "list_sources.socket.getaddrinfo",
-            side_effect=[socket.gaierror, None],
-        ) as mock_dns, patch("list_sources.time.sleep") as mock_sleep:
-
-            result = is_dead_domain("example.com", retries=2)
-
-        self.assertFalse(result)
-        self.assertEqual(mock_dns.call_count, 2)
-        mock_sleep.assert_called_once_with(0.2)
-
-    def test_should_skip_domain_new_dead_domain(self):
-        dns_cache = {}
-        strikes = {}
-
-        with patch("list_sources.is_dead_domain", return_value=True) as mock_dns:
-            result = should_skip_domain("dead.example", dns_cache, strikes)
-
-        self.assertFalse(result)
-        self.assertEqual(dns_cache, {"dead.example": True})
-        self.assertEqual(strikes, {"dead.example": 1})
-        mock_dns.assert_called_once_with("dead.example")
-
-
-    def test_should_skip_domain_active_domain(self):
-        dns_cache = {}
-        strikes = {}
-
-        with patch("list_sources.is_dead_domain", return_value=False):
-            result = should_skip_domain("active.example", dns_cache, strikes)
-
-        self.assertFalse(result)
-        self.assertEqual(dns_cache, {"active.example": False})
-        self.assertEqual(strikes, {})
-
-
-    def test_should_skip_domain_increments_strikes(self):
-        dns_cache = {"dead.example": True}
-        strikes = {"dead.example": 4}
-
-        result = should_skip_domain("dead.example", dns_cache, strikes)
-
-        self.assertFalse(result)
-        self.assertEqual(strikes["dead.example"], 5)
-
-
-    def test_should_skip_domain_reaches_ten_strikes(self):
-        dns_cache = {"dead.example": True}
-        strikes = {"dead.example": 9}
-
-        result = should_skip_domain("dead.example", dns_cache, strikes)
-
-        self.assertTrue(result)
-        self.assertEqual(strikes["dead.example"], 10)
-
-
-    def test_should_skip_domain_uses_dns_cache(self):
-        dns_cache = {"dead.example": True}
-        strikes = {}
-
-        with patch("list_sources.is_dead_domain") as mock_dns:
-            result = should_skip_domain("dead.example", dns_cache, strikes)
-
-        self.assertFalse(result)
-        self.assertEqual(strikes, {"dead.example": 1})
-        mock_dns.assert_not_called()
-
-    def test_should_skip_domain_counts_only_one_strike_per_run(self):
-        dns_cache = {}
-        counted_hosts = set()
-        strikes = {}
-
-        with patch("list_sources.is_dead_domain", return_value=True) as mock_dns:
-            first_result = should_skip_domain(
-                "dead.example", dns_cache, strikes, counted_hosts
-            )
-            second_result = should_skip_domain(
-                "dead.example", dns_cache, strikes, counted_hosts
-            )
-
-        self.assertFalse(first_result)
-        self.assertFalse(second_result)
-        self.assertEqual(strikes, {"dead.example": 1})
-        mock_dns.assert_called_once_with("dead.example")
-
-    def test_save_newly_confirmed(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                save_newly_confirmed(["example.com", "another.com"])
-
-                with open("debug/dead_domains.txt", "r", encoding="utf-8") as f:
-                    result = f.read()
-
-                self.assertEqual(result, "example.com\nanother.com\n")
-            finally:
-                os.chdir(original_dir)
-
-    def test_save_newly_confirmed_preserves_existing(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                with open("debug/dead_domains.txt", "w", encoding="utf-8") as f:
-                    f.write("existing.com\n")
-
-                save_newly_confirmed(["new.example.com"])
-
-                with open("debug/dead_domains.txt", "r", encoding="utf-8") as f:
-                    result = f.read()
-
-                self.assertEqual(
-                    result,
-                    "existing.com\nnew.example.com\n",
-                )
-            finally:
-                os.chdir(original_dir)
-
-    def test_save_newly_confirmed_empty(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-
-                save_newly_confirmed([])
-
-                self.assertFalse(os.path.exists("debug/dead_domains.txt"))
-            finally:
-                os.chdir(original_dir)
-
-    def test_save_dead_strikes(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                strikes = {
-                    "zebra.com": 3,
-                    "example.com": 7,
-                }
-
-                save_dead_strikes(strikes)
-
-                with open("debug/dead_strikes.json", "r", encoding="utf-8") as f:
-                    result = json.load(f)
-
-                self.assertEqual(result, strikes)
-            finally:
-                os.chdir(original_dir)
-
-    def test_save_dead_strikes_empty(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                save_dead_strikes({})
-
-                with open("debug/dead_strikes.json", "r", encoding="utf-8") as f:
-                    result = json.load(f)
-
-                self.assertEqual(result, {})
-            finally:
-                os.chdir(original_dir)
-
     def test_write_blocklist(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             original_dir = os.getcwd()
@@ -617,87 +315,16 @@ class TestExtractHost(unittest.TestCase):
             finally:
                 os.chdir(original_dir)
 
-    def test_main_workflow(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                # Set up the whitelist.
-                with open("whitelist.txt", "w", encoding="utf-8") as f:
-                    f.write("allowed.example\n")
-
-                # Set up existing strike counts.
-                with open("debug/dead_strikes.json", "w", encoding="utf-8") as f:
-                    json.dump({
-                        "dead.example": 9,
-                        "stale.example": 4,
-                    }, f)
-
-                # Set up an already-confirmed dead domain.
-                with open("debug/dead_domains.txt", "w", encoding="utf-8") as f:
-                    f.write("already-known.example\n")
-
-                # Simulate the contents fetched from the sources.
-                mock_lines = [
-                    ("manual_denylist.txt", "||manual.example^"),
-                    ("manual_denylist.txt", "||allowed.example^"),
-                    ("https://example.test/remote.txt", "||live.example^"),
-                    ("https://example.test/remote.txt", "||dead.example^"),
-                ]
-
-                with patch(
-                    "list_sources.fetch_source_lines",
-                    return_value=(mock_lines, set()),
-                ), patch(
-                    "list_sources.is_dead_domain",
-                    side_effect=lambda host: host == "dead.example",
-                ):
-                    main()
-
-                # Check the generated blocklist.
-                with open("blocklist.txt", "r", encoding="utf-8") as f:
-                    blocklist = f.read()
-
-                self.assertIn("! Number of entries: 2", blocklist)
-                self.assertIn("||manual.example^", blocklist)
-                self.assertIn("||live.example^", blocklist)
-                self.assertNotIn("||allowed.example^", blocklist)
-                self.assertNotIn("||dead.example^", blocklist)
-
-                # Check updated strike counts.
-                with open("debug/dead_strikes.json", "r", encoding="utf-8") as f:
-                    strikes = json.load(f)
-
-                self.assertEqual(strikes, {"dead.example": 10})
-
-                # Check newly confirmed dead domains.
-                with open("debug/dead_domains.txt", "r", encoding="utf-8") as f:
-                    known_dead = f.read().splitlines()
-
-                self.assertEqual(
-                    known_dead,
-                    ["already-known.example", "dead.example"],
-                )
-
-            finally:
-                os.chdir(original_dir)
-
     def test_main_zero_rules_preserves_existing_blocklist(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             original_dir = os.getcwd()
 
             try:
                 os.chdir(temp_dir)
-                os.makedirs("debug")
 
-                # Whitelist the only fetched domain.
                 with open("whitelist.txt", "w", encoding="utf-8") as f:
                     f.write("allowed.example\n")
 
-                # Create an existing blocklist.
                 original_blocklist = (
                     "[Adblock Plus]\n"
                     "||previous.example^\n"
@@ -706,18 +333,12 @@ class TestExtractHost(unittest.TestCase):
                 with open("blocklist.txt", "w", encoding="utf-8") as f:
                     f.write(original_blocklist)
 
-                # Simulate a source containing only the whitelisted domain.
-                mock_lines = [
-                    ("manual_denylist.txt", "||allowed.example^"),
-                ]
-
                 with patch(
-                    "list_sources.fetch_source_lines",
-                    return_value=(mock_lines, set()),
+                    "list_sources.get_approved_domains",
+                    return_value=["allowed.example"],
                 ):
                     main()
 
-                # The existing blocklist must remain untouched.
                 with open("blocklist.txt", "r", encoding="utf-8") as f:
                     result = f.read()
 
@@ -726,208 +347,121 @@ class TestExtractHost(unittest.TestCase):
             finally:
                 os.chdir(original_dir)
 
-
-    def test_main_preserves_strikes_when_remote_source_fails(self):
+    def test_main_uses_only_approved_registry_domains(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             original_dir = os.getcwd()
 
             try:
                 os.chdir(temp_dir)
-                os.makedirs("debug")
 
-                with open("debug/dead_strikes.json", "w", encoding="utf-8") as f:
-                    json.dump({"missing.example": 4}, f)
-
-                mock_lines = [
-                    ("manual_denylist.txt", "||manual.example^"),
-                ]
-
-                failed_sources = {
-                    "https://example.com/remote.txt"
-                }
+                with open("whitelist.txt", "w", encoding="utf-8") as f:
+                    f.write("")
 
                 with patch(
-                    "list_sources.fetch_source_lines",
-                    return_value=(mock_lines, failed_sources),
+                    "list_sources.get_approved_domains",
+                    return_value=["approved.example"],
                 ):
-                    main()
+                    with patch("list_sources.fetch_source_lines") as mock_fetch:
+                        main()
 
-                with open("debug/dead_strikes.json", "r", encoding="utf-8") as f:
-                    strikes = json.load(f)
+                        mock_fetch.assert_not_called()
 
-                self.assertEqual(strikes, {"missing.example": 4})
-
-            finally:
-                os.chdir(original_dir)
-
-    def test_is_dead_domain_does_not_change_global_socket_timeout(self):
-        original_timeout = socket.getdefaulttimeout()
-
-        try:
-            is_dead_domain("example.com")
-
-            self.assertEqual(
-                socket.getdefaulttimeout(),
-                original_timeout,
-            )
-        finally:
-            socket.setdefaulttimeout(original_timeout)
-
-    def test_load_dead_strikes_handles_os_error(self):
-        with patch(
-            "builtins.open",
-            side_effect=PermissionError("Permission denied"),
-        ):
-            strikes = load_dead_strikes()
-
-        self.assertEqual(strikes, {})
-
-    def test_save_dead_strikes_creates_valid_json(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                strikes = {
-                    "example.com": 4,
-                    "example.org": 7,
-                }
-
-                save_dead_strikes(strikes)
-
-                with open(
-                    "debug/dead_strikes.json",
-                    "r",
-                    encoding="utf-8",
-                ) as f:
-                    saved_strikes = json.load(f)
-
-                self.assertEqual(saved_strikes, strikes)
-
-            finally:
-                os.chdir(original_dir)
-
-    def test_save_dead_strikes_preserves_existing_file_on_write_failure(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                original_strikes = {"example.com": 4}
-
-                with open(
-                    "debug/dead_strikes.json",
-                    "w",
-                    encoding="utf-8",
-                ) as f:
-                    json.dump(original_strikes, f)
-
-                with patch(
-                    "list_sources.json.dump",
-                    side_effect=OSError("Disk write failed"),
-                ):
-                    with self.assertRaises(OSError):
-                        save_dead_strikes({"example.org": 7})
-
-                with open(
-                    "debug/dead_strikes.json",
-                    "r",
-                    encoding="utf-8",
-                ) as f:
-                    saved_strikes = json.load(f)
-
-                self.assertEqual(saved_strikes, original_strikes)
-
-            finally:
-                os.chdir(original_dir)
-
-    def test_save_dead_strikes_removes_temp_file_on_write_failure(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                with patch(
-                    "list_sources.json.dump",
-                    side_effect=OSError("Disk write failed"),
-                ):
-                    with self.assertRaises(OSError):
-                        save_dead_strikes({"example.org": 7})
-
-                self.assertEqual(
-                    os.listdir("debug"),
-                    [],
-                )
-
-            finally:
-                os.chdir(original_dir)
-
-    def test_load_known_dead_propagates_os_error(self):
-        with patch(
-            "builtins.open",
-            side_effect=OSError("Disk read failed"),
-        ):
-            with self.assertRaises(OSError):
-                load_known_dead()
-
-    def test_save_newly_confirmed_avoids_duplicates(self):
-        with tempfile.TemporaryDirectory() as temp_dir:
-            original_dir = os.getcwd()
-
-            try:
-                os.chdir(temp_dir)
-                os.makedirs("debug")
-
-                with open(
-                    "debug/dead_domains.txt",
-                    "w",
-                    encoding="utf-8",
-                ) as f:
-                    f.write("example.com\n")
-
-                save_newly_confirmed(["example.com"])
-
-                with open(
-                    "debug/dead_domains.txt",
-                    "r",
-                    encoding="utf-8",
-                ) as f:
+                with open("blocklist.txt", "r", encoding="utf-8") as f:
                     result = f.read()
 
-                self.assertEqual(result, "example.com\n")
+                self.assertIn("||approved.example^", result)
+                self.assertNotIn("||unapproved.example^", result)
 
             finally:
                 os.chdir(original_dir)
 
-    def test_save_newly_confirmed_avoids_duplicates_in_input(self):
+    def test_write_blocklist_preserves_existing_file_on_failure(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             original_dir = os.getcwd()
 
             try:
                 os.chdir(temp_dir)
-                os.makedirs("debug")
 
-                save_newly_confirmed(
-                    ["example.com", "example.com"]
-                )
+                with open("blocklist.txt", "w", encoding="utf-8") as file:
+                    file.write("OLD BLOCKLIST")
 
-                with open(
-                    "debug/dead_domains.txt",
-                    "r",
-                    encoding="utf-8",
-                ) as f:
-                    result = f.read()
+                with patch(
+                    "list_sources.tempfile.NamedTemporaryFile",
+                    side_effect=OSError("Simulated write failure"),
+                ):
+                    with self.assertRaises(OSError):
+                        write_blocklist(
+                            ["[Adblock Plus]"],
+                            ["||example.com^"],
+                            1,
+                        )
 
-                self.assertEqual(result, "example.com\n")
+                with open("blocklist.txt", "r", encoding="utf-8") as file:
+                    self.assertEqual(file.read(), "OLD BLOCKLIST")
 
             finally:
                 os.chdir(original_dir)
+
+    def test_write_blocklist_replaces_existing_file(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            original_dir = os.getcwd()
+
+            try:
+                os.chdir(temp_dir)
+
+                with open("blocklist.txt", "w", encoding="utf-8") as file:
+                    file.write("OLD BLOCKLIST")
+
+                write_blocklist(
+                    ["[Adblock Plus]"],
+                    ["||example.com^"],
+                    1,
+                )
+
+                with open("blocklist.txt", "r", encoding="utf-8") as file:
+                    content = file.read()
+
+                self.assertIn("[Adblock Plus]", content)
+                self.assertIn("||example.com^", content)
+                self.assertNotIn("OLD BLOCKLIST", content)
+
+            finally:
+                os.chdir(original_dir)
+
+class TestAllowedHosts(unittest.TestCase):
+
+    def test_subdomain_wildcard_matches_base_domain(self):
+        allowed_hosts = {"*.example.com"}
+
+        self.assertTrue(is_allowed_host("example.com", allowed_hosts))
+
+    def test_subdomain_wildcard_matches_subdomains(self):
+        allowed_hosts = {"*.example.com"}
+
+        self.assertTrue(
+            is_allowed_host("api.example.com", allowed_hosts)
+        )
+        self.assertTrue(
+            is_allowed_host("deep.api.example.com", allowed_hosts)
+        )
+
+    def test_subdomain_wildcard_rejects_unrelated_domain(self):
+        allowed_hosts = {"*.example.com"}
+
+        self.assertFalse(
+            is_allowed_host("notexample.com", allowed_hosts)
+        )
+
+    def test_suffix_wildcard_matches_different_suffixes(self):
+        allowed_hosts = {"google.*"}
+
+        self.assertTrue(is_allowed_host("google.com", allowed_hosts))
+        self.assertTrue(is_allowed_host("google.co.uk", allowed_hosts))
+
+    def test_suffix_wildcard_rejects_unrelated_domain(self):
+        allowed_hosts = {"google.*"}
+
+        self.assertFalse(is_allowed_host("notgoogle.com", allowed_hosts))
 
 class TestIsAllowedHost(unittest.TestCase):
 

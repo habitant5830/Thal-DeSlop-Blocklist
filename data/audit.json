@@ -1,0 +1,677 @@
+{
+    "schema_version": 1,
+    "events": [
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T12:58:57.075203+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Website publishes automatically generated articles.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T12:58:57.099676+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Additional observation.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T12:58:57.104584+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T12:58:57.106789+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T12:58:57.109285+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "another-example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T12:58:57.111374+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T12:58:57.125187+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Publishes mass-produced AI-generated articles.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T12:58:57.128213+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Updated investigation findings.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:01:54.545695+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Website publishes automatically generated articles.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:01:54.548273+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Additional observation.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:01:54.552420+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:01:54.554188+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:01:54.555475+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "another-example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:01:54.556957+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:01:54.568799+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Publishes mass-produced AI-generated articles.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:01:54.570459+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Updated investigation findings.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:10:47.591019+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Website publishes automatically generated articles.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:10:47.594504+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Additional observation.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:10:47.597895+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:10:47.599298+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:10:47.600791+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "another-example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:10:47.602257+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:10:47.616454+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Publishes mass-produced AI-generated articles.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:10:47.618336+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Updated investigation findings.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:20:06.010324+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Website publishes automatically generated articles.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:20:06.012817+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Additional observation.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:20:06.016450+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:20:06.018232+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:20:06.020093+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "another-example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:20:06.021527+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:20:06.035244+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Publishes mass-produced AI-generated articles.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:20:06.036893+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Updated investigation findings.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:25:50.205652+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Website publishes automatically generated articles.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:25:50.208553+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Additional observation.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:25:50.211784+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:25:50.213529+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:25:50.214969+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "another-example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:25:50.216539+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:25:50.228866+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Publishes mass-produced AI-generated articles.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:25:50.230802+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Updated investigation findings.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:31:10.609649+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Website publishes automatically generated articles.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:31:10.613109+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Additional observation.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:31:10.619297+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:31:10.621977+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:31:10.624381+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "another-example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:31:10.627039+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:31:10.652707+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Publishes mass-produced AI-generated articles.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:31:10.655791+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Updated investigation findings.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:42:01.375022+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Website publishes automatically generated articles.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:42:01.381365+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Additional observation.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:42:01.387242+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "evidence_added",
+            "timestamp": "2026-12-12T13:42:01.389711+00:00",
+            "details": {
+                "url": "https://example.com/about",
+                "observation": "Observed content patterns.",
+                "checked_at": "2026-12-12"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:42:01.392152+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "another-example.com",
+            "event_type": "candidate_added",
+            "timestamp": "2026-12-12T13:42:01.394871+00:00",
+            "details": {
+                "category": "ai-content-farms",
+                "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                "confidence": "high",
+                "status": "approved"
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:42:01.415521+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Publishes mass-produced AI-generated articles.",
+                    "confidence": "high"
+                }
+            }
+        },
+        {
+            "domain": "example.com",
+            "event_type": "assessment_updated",
+            "timestamp": "2026-12-12T13:42:01.418117+00:00",
+            "details": {
+                "old_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Primarily publishes mass-produced, low-value AI articles.",
+                    "confidence": "high"
+                },
+                "new_assessment": {
+                    "category": "ai-content-farms",
+                    "reason": "Updated investigation findings.",
+                    "confidence": "high"
+                }
+            }
+        }
+    ]
+}
